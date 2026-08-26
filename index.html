@@ -114,17 +114,17 @@
     100%{ filter: brightness(1); }
   }
 
-  .node circle{ fill:#171622; stroke:#5a5470; stroke-width:1.5; transition: fill .15s, stroke 1s ease, filter 1s ease, stroke-width 1s ease; }
+  .node circle{ fill:#171622; stroke:#5a5470; stroke-width:2.5; transition: fill .15s, stroke 1s ease, filter 1s ease, stroke-width 1s ease; }
   .node.leaf-dim circle{ fill:#111018; stroke:#3a3550; }
   .node text{ fill:#f0ead8; font-size:17px; font-weight:bold; text-anchor:middle; dominant-baseline:middle; font-family: Georgia, serif; pointer-events:none; }
-  .node.active circle{ stroke: var(--amber); stroke-width:3; filter: drop-shadow(0 0 6px var(--amber)); transition: stroke .1s ease, filter .1s ease, stroke-width .1s ease; }
-  .node.commit-ok circle{ fill:#243318; stroke: var(--dot); stroke-width:3; filter: drop-shadow(0 0 10px var(--dot)); }
-  .node.commit-fail circle{ fill:#331818; stroke: var(--dash); stroke-width:3; filter: drop-shadow(0 0 10px var(--dash)); }
+  .node.active circle{ stroke: var(--amber); stroke-width:4; filter: drop-shadow(0 0 6px var(--amber)); transition: stroke .1s ease, filter .1s ease, stroke-width .1s ease; }
+  .node.commit-ok circle{ fill:#243318; stroke: var(--dot); stroke-width:4; filter: drop-shadow(0 0 10px var(--dot)); }
+  .node.commit-fail circle{ fill:#331818; stroke: var(--dash); stroke-width:4; filter: drop-shadow(0 0 10px var(--dash)); }
 
-  .edge{ stroke-opacity:0.5; stroke-width:2; transition: stroke-opacity 1s ease, stroke-width 1s ease; }
+  .edge{ stroke-opacity:0.5; stroke-width:3; transition: stroke-opacity 1s ease, stroke-width 1s ease; }
   .edge.dot{ stroke: var(--dot); }
   .edge.dash{ stroke: var(--dash); }
-  .edge.active{ stroke-opacity:1; stroke-width:4; transition: stroke-opacity .1s ease, stroke-width .1s ease; }
+  .edge.active{ stroke-opacity:1; stroke-width:5; transition: stroke-opacity .1s ease, stroke-width .1s ease; }
 
   /* ---- control deck ---- */
   #deck{
@@ -141,9 +141,31 @@
   }
 
   #key-card{
-    flex: 0 0 220px;
+    flex: 0 0 240px;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
   }
+  /* ---- переключатель режима таймингов ---- */
+  .mode-toggle{ display:flex; gap:6px; width:100%; }
+  .mode-btn{
+    flex:1 1 0;
+    font-family:'Courier New', monospace;
+    font-size:10px; letter-spacing:1px;
+    background: transparent;
+    color: var(--dim);
+    border:1px solid var(--panel-border);
+    border-radius:4px;
+    padding:6px 4px;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .mode-btn:hover:not(.active){ color: var(--cream); border-color: var(--brass); }
+  .mode-btn.active{ background: var(--amber); border-color: var(--amber); color: var(--bg); font-weight:bold; }
+  #timing-info{ font-size:10.5px; text-align:center; line-height:1.55; }
+  #timing-info b{ color: var(--amber); }
+  #dot-floor-row{ width:100%; text-align:center; }
+  #dot-floor-row .hint{ font-size:10.5px; display:block; margin-bottom:2px; }
+  #dot-floor-row b{ color: var(--amber); }
+  #dot-floor{ width:100%; accent-color: var(--amber); cursor:pointer; margin:0; }
   #key-dot{
     width:64px; height:64px; border-radius:50%;
     background: radial-gradient(circle at 35% 30%, #2b2740, #171622 70%);
@@ -269,7 +291,7 @@
   #levels-card{ flex: 1 1 340px; display:flex; flex-direction:column; gap:12px; }
 
   /* ---- target-letter hint on graph ---- */
-  .node.target-hint circle{ stroke: #7dd3fc; stroke-width: 2.5; stroke-dasharray: 3 2; filter: drop-shadow(0 0 5px rgba(125,211,252,.65)); }
+  .node.target-hint circle{ stroke: #7dd3fc; stroke-width: 3.5; stroke-dasharray: 3 2; filter: drop-shadow(0 0 5px rgba(125,211,252,.65)); }
   .edge.target-hint{ stroke-dasharray: 5 4; stroke-opacity: 0.9; }
   .node.active.target-hint circle{ stroke: var(--amber); stroke-dasharray: none; filter: drop-shadow(0 0 8px var(--amber)); }
   .edge.active.target-hint{ stroke-dasharray: none; }
@@ -297,21 +319,6 @@
   .story-meta-row{ display:flex; gap:14px; flex-wrap:wrap; font-family:'Courier New', monospace; font-size:12.5px; color: var(--dim); }
   .story-meta-row .stat-stars{ font-size:14px; }
   .story-item-actions{ display:flex; gap:8px; }
-
-  #story-import-textarea{
-    width:100%; min-height:120px;
-    background:#050508; color: var(--cream);
-    border:1px solid var(--panel-border); border-radius:6px;
-    font-family:'Courier New', monospace; font-size:12.5px;
-    padding:10px 12px; resize:vertical;
-  }
-  #story-format-example{
-    background:#050508; border:1px solid var(--panel-border); border-radius:6px;
-    padding:10px 12px; font-family:'Courier New', monospace; font-size:11.5px;
-    color: var(--dim); white-space:pre; overflow-x:auto; margin-top:6px;
-  }
-  #story-import-status.ok{ color: var(--dot); }
-  #story-import-status.err{ color: var(--dash); }
 
   .stat-empty{ color: var(--dim); font-family:'Courier New', monospace; font-size:13px; }
   .stat-level{
@@ -346,6 +353,78 @@
   .ref-item{ display:flex; justify-content:space-between; gap:6px; color: var(--dim); border-bottom:1px dotted #33304a; padding-bottom:3px; }
   .ref-item span:first-child{ color: var(--cream); font-weight:bold; }
 
+  button.ctrl.ctrl-primary{
+    color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: bold;
+  }
+  button.ctrl.ctrl-primary:hover{ color: var(--bg); background: #f0c47c; border-color: #f0c47c; }
+
+  /* ---- телеграфный ключ: нажатие мышью/пальцем ---- */
+  #key-dot{ cursor: pointer; touch-action: none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color: transparent; }
+
+  /* ---- зона ввода по тапу (нижняя треть экрана, только мобильные) ---- */
+  #tap-zone{
+    position: fixed; left:0; right:0; bottom:0; height: 30vh;
+    display: none;
+    flex-direction: column; align-items:center; justify-content:center; gap:8px;
+    background: linear-gradient(180deg, #14131f, #0b0b12);
+    border-top: 2px solid var(--brass);
+    box-shadow: 0 -6px 20px rgba(0,0,0,.75);
+    z-index: 60;
+    cursor: pointer;
+    touch-action: none;
+    user-select:none; -webkit-user-select:none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #tap-zone.pressed{
+    background: linear-gradient(180deg, #3a2f1c, #0b0b12);
+    border-top-color: var(--amber);
+  }
+  #tap-zone-label{
+    font-family:'Courier New', monospace; font-size:12px; letter-spacing:2px;
+    color: var(--dim); text-align:center; padding: 0 12px;
+  }
+  #tap-zone.pressed #tap-zone-label{ color: var(--amber); }
+  #tap-zone-buffer{
+    font-family:'Courier New', monospace; font-size:26px; letter-spacing:6px;
+    color: var(--amber); min-height: 30px;
+  }
+  #tap-zone-buffer .dot-sym{ color: var(--dot); }
+  #tap-zone-buffer .dash-sym{ color: var(--dash); }
+
+  /* ---- мобильная раскладка ---- */
+  @media (max-width: 760px){
+    body{ padding: 10px 8px calc(30vh + 18px); }
+    header{ margin-bottom: 8px; }
+    h1{ font-size: 18px; letter-spacing: 2px; }
+    .subtitle{ font-size: 11px; letter-spacing: .5px; }
+    .lang-toggle{ margin: 8px 0 2px; gap:6px; flex-wrap:wrap; justify-content:center; }
+    .lang-toggle button{ padding: 6px 12px; font-size: 11px; letter-spacing: 1px; }
+    #timers{ gap: 5px; }
+    .timer-label{ width: 54px; font-size: 10px; }
+    #tree-wrap{ margin-top: 8px; padding: 4px; }
+    #deck{ margin-top: 10px; gap: 10px; flex-direction: column; }
+    .card{ padding: 12px; }
+    /* на телефоне телеграфный ключ — это нижняя зона экрана,
+       от карточки остаётся только переключатель режима */
+    /* в колоночном деке flex-basis задал бы высоту — сбрасываем */
+    #key-card{ flex: 0 0 auto; padding: 10px; gap: 6px; }
+    #key-card #key-dot,
+    #key-card #key-label,
+    #key-card #buffer-line,
+    #key-card .hint:not(#timing-info){ display: none; }
+    #tape-card, #levels-card{ flex: 1 1 auto; width: 100%; gap: 8px; }
+    #levels-card .row{ gap: 8px; }
+    .hint{ font-size: 11.5px; }
+    .hint-verbose{ display: none; }
+    #level-target{ font-size: 17px; letter-spacing: 2px; line-height: 1.5; }
+    #level-log{ font-size: 15px; min-height: 40px; padding: 10px 12px; }
+    #tape{ font-size: 16px; min-height: 44px; padding: 10px 12px; }
+    #stats-card, #stories-card, #ref-card{ margin-top: 10px; }
+    table.stat-hist{ font-size: 11px; }
+    table.stat-hist td.stat-typed{ max-width: 90px; }
+    #tap-zone{ display: flex; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     * { animation: none !important; transition: none !important; }
   }
@@ -366,7 +445,7 @@
 
 <div class="lang-toggle" id="view-tabs">
   <button class="tab-btn active" data-tab="tape">ЛЕНТА</button>
-  <button class="tab-btn" data-tab="levels">УРОВНИ</button>
+  <button class="tab-btn" data-tab="levels" hidden>УРОВНИ</button>
   <button class="tab-btn" data-tab="stories">ИСТОРИИ</button>
   <button class="tab-btn" data-tab="stats">СТАТИСТИКА</button>
 </div>
@@ -387,23 +466,16 @@
 </div>
 
 <div id="deck">
-  <div class="card" id="key-card">
-    <div id="key-dot"></div>
-    <div id="key-label">удерживай<br><b>ПРОБЕЛ</b></div>
-    <div class="hint" style="margin-top:4px;">текущий символ:</div>
-    <div id="buffer-line">&nbsp;</div>
-  </div>
-
   <div class="card" id="tape-card">
     <div id="tape"><span class="cursor">&nbsp;</span></div>
     <div class="row">
       <button class="ctrl" id="btn-clear">ОЧИСТИТЬ ЛЕНТУ</button>
       <button class="ctrl" id="btn-space">ПРОБЕЛ (слово)</button>
     </div>
-    <div class="hint">
-      Короткое нажатие — <b>точка</b>. Удержание (&gt; ~0.22с) — <b>тире</b>.<br>
-      Пауза ~0.9с после отпускания — буква фиксируется на ленте.<br>
-      Пауза ~1.9с без ввода — добавляется пробел между словами.
+    <div class="hint hint-verbose">
+      Короткое нажатие — <b>точка</b>. Удержание (&gt; ~<span class="t-dotmax">0.22</span>с) — <b>тире</b>.<br>
+      Пауза ~<span class="t-letter">0.9</span>с после отпускания — буква фиксируется на ленте.<br>
+      Пауза ~<span class="t-word">1.9</span>с без ввода — добавляется пробел между словами.
     </div>
   </div>
 
@@ -441,39 +513,34 @@
       <button class="ctrl" id="btn-level-next-2">СЛЕДУЮЩИЙ УРОВЕНЬ ▶</button>
     </div>
 
-    <div class="hint">
+    <div class="hint hint-verbose">
       Вводи что хочешь — лента идёт непрерывно, как в реальном радиообмене.<br>
       Как только среди введённого появится нужный текст целиком — уровень будет засчитан.<br>
-      Пауза ~1.9с без ввода добавляет пробел между словами.
+      Пауза ~<span class="t-word">1.9</span>с без ввода добавляет пробел между словами.
     </div>
+  </div>
+
+  <div class="card" id="key-card">
+    <div class="mode-toggle" id="timing-mode">
+      <button type="button" class="mode-btn active" data-mode="standard">СТАНДАРТ</button>
+      <button type="button" class="mode-btn" data-mode="adaptive">АДАПТИВНЫЙ</button>
+    </div>
+    <div class="hint" id="timing-info"></div>
+    <div id="dot-floor-row" hidden>
+      <label class="hint" for="dot-floor">мин. точка: <b id="dot-floor-value">60мс</b></label>
+      <input type="range" id="dot-floor" min="50" max="120" step="10" value="60">
+    </div>
+    <div id="key-dot" role="button" tabindex="-1" aria-label="телеграфный ключ"></div>
+    <div id="key-label">удерживай <b>ПРОБЕЛ</b><br>или нажимай кружок</div>
+    <div class="hint" style="margin-top:4px;">текущий символ:</div>
+    <div id="buffer-line">&nbsp;</div>
   </div>
 </div>
 
 <div class="card" id="stories-card" hidden>
-  <div class="hint" style="margin-bottom:10px;">ИСТОРИИ</div>
+  <div class="hint" style="margin-bottom:4px;">ИСТОРИИ</div>
+  <div class="hint hint-verbose" style="margin-bottom:12px; opacity:.7;">загружаются автоматически из папки <b>stories/</b> рядом с сайтом</div>
   <div id="stories-list"></div>
-
-  <div id="story-import-section">
-    <div class="hint" style="margin:16px 0 8px;">ИМПОРТ НОВОЙ ИСТОРИИ</div>
-    <div class="hint" style="margin-bottom:8px; line-height:1.5;">
-      Формат JSON:
-      <pre id="story-format-example">{
-  "title": "Название истории",
-  "description": "Краткое описание сюжета",
-  "levels": [
-    { "input": "текст для ввода", "answer": "ответ радиста" },
-    { "input": "ещё текст", "answer": "ещё ответ" }
-  ]
-}</pre>
-    </div>
-    <textarea id="story-import-textarea" placeholder="Вставь JSON истории сюда..."></textarea>
-    <div class="row" style="margin-top:8px; gap:10px;">
-      <button class="ctrl" id="btn-import-story">ИМПОРТИРОВАТЬ ИЗ ТЕКСТА</button>
-      <label class="ctrl" id="btn-import-file-label" for="story-import-file" style="cursor:pointer;">ИМПОРТИРОВАТЬ ИЗ ФАЙЛА</label>
-      <input type="file" id="story-import-file" accept=".json,application/json" style="display:none;">
-    </div>
-    <div class="hint" id="story-import-status" style="margin-top:8px;"></div>
-  </div>
 </div>
 
 <div class="card" id="stats-card" hidden>
@@ -485,6 +552,11 @@
   <summary>ЦИФРЫ И ЗНАКИ ПРЕПИНАНИЯ (справочник, вводятся так же — пробелом)</summary>
   <div id="ref-grid"></div>
 </details>
+
+<div id="tap-zone">
+  <div id="tap-zone-label">НАЖМИ И УДЕРЖИВАЙ ЗДЕСЬ<br>коротко — точка, длинно — тире</div>
+  <div id="tap-zone-buffer">&nbsp;</div>
+</div>
 
 <script>
 (function(){
@@ -571,7 +643,7 @@
     go(treeData.root, 0);
   }
 
-  const LEVEL_H = 108, X_STEP = 52, R = 18, MARGIN_X = 50, MARGIN_TOP = 44, MARGIN_BOTTOM = 30;
+  const LEVEL_H = 78, X_STEP = 52, R = 18, MARGIN_X = 50, MARGIN_TOP = 34, MARGIN_BOTTOM = 22;
 
   function collectEdges(){
     const edges = [];
@@ -725,158 +797,6 @@
   }
 
   // ---------------- stories / levels data ----------------
-  const BUILTIN_LEVELS = JSON.parse(`[
-    {
-        "id": 1,
-        "input": "SOS",
-        "answer": "Мы вас слышим, что случилось?"
-    },
-    {
-        "id": 2,
-        "input": "Нужны бипки",
-        "answer": "На вертолете вышлем вам бипки"
-    },
-    {
-        "id": 3,
-        "input": "Кот голодный",
-        "answer": "Сколько дней он не ел?"
-    },
-    {
-        "id": 4,
-        "input": "Уже три дня",
-        "answer": "Это серьезно, держитесь"
-    },
-    {
-        "id": 5,
-        "input": "Он начал рычать",
-        "answer": "Коты не рычат, это странно"
-    },
-    {
-        "id": 6,
-        "input": "Он не обычный кот",
-        "answer": "Что значит не обычный?"
-    },
-    {
-        "id": 7,
-        "input": "Глаза как у человека",
-        "answer": "Сфотографируйте его срочно!"
-    },
-    {
-        "id": 8,
-        "input": "Камера сломалась",
-        "answer": "Опишите его словами"
-    },
-    {
-        "id": 9,
-        "input": "Он смотрит на капитана",
-        "answer": "Уводите капитана оттуда"
-    },
-    {
-        "id": 10,
-        "input": "Поздно, он его укусил",
-        "answer": "Что с капитаном происходит?!"
-    },
-    {
-        "id": 11,
-        "input": "Капитан тоже мяукает",
-        "answer": "Это заразно, изолируйте его"
-    },
-    {
-        "id": 12,
-        "input": "Что нам делать?",
-        "answer": "Заприте кота в трюме"
-    },
-    {
-        "id": 13,
-        "input": "В трюме нет кота, там пусто",
-        "answer": "Тогда где сейчас кот?!"
-    },
-    {
-        "id": 14,
-        "input": "Он на мостике, ест штурвал",
-        "answer": "Штурвал несъедобный, это невозможно"
-    },
-    {
-        "id": 15,
-        "input": "Уже не невозможно, он доел его",
-        "answer": "Сколько человек у вас осталось?"
-    },
-    {
-        "id": 16,
-        "input": "Осталось 3 человека",
-        "answer": "Держитесь, высылаем подкрепление"
-    },
-    {
-        "id": 17,
-        "input": "Вертолет прилетит через 15 минут",
-        "answer": "Это долго, у нас есть 10"
-    },
-    {
-        "id": 18,
-        "input": "Кот вырос уже до 2 метров",
-        "answer": "Это больше не кот, это нечто"
-    },
-    {
-        "id": 19,
-        "input": "Нечто хочет консервы, а не нас",
-        "answer": "На борту есть консервы?"
-    },
-    {
-        "id": 20,
-        "input": "Есть, но банки заперты в сейфе",
-        "answer": "Какой код от сейфа?!"
-    },
-    {
-        "id": 21,
-        "input": "Код: 7-4-2-9, спешите пожалуйста",
-        "answer": "Вводим код, ждите 30 секунд"
-    },
-    {
-        "id": 22,
-        "input": "Сейф открыт, внутри 200 банок тунца",
-        "answer": "Кормите его немедленно!!!"
-    },
-    {
-        "id": 23,
-        "input": "Кот ест, кот доволен, кот мурчит",
-        "answer": "Слава богу, вы все спасены"
-    },
-    {
-        "id": 24,
-        "input": "Он снова маленький, что это было?",
-        "answer": "Пришлем психолога и ветеринара"
-    },
-    {
-        "id": 25,
-        "input": "Не надо психолога, нужно больше тунца",
-        "answer": "Хорошо, тунец важнее психолога"
-    },
-    {
-        "id": 26,
-        "input": "Спасибо, вы правда нас спасли",
-        "answer": "Это наша работа, отдыхайте"
-    },
-    {
-        "id": 27,
-        "input": "Кстати, как его зовут?",
-        "answer": "Его звали Барсик, теперь он Адмирал"
-    },
-    {
-        "id": 28,
-        "input": "Адмирал приказывает: больше рыбы!",
-        "answer": "Есть больше рыбы, есть, Адмирал!"
-    },
-    {
-        "id": 29,
-        "input": "Конец связи, спасибо за помощь.",
-        "answer": "Удачи, берегите Адмирала."
-    },
-    {
-        "id": 30,
-        "input": "SOS больше не нужен. Мяу. Конец.",
-        "answer": "Принято. Ждем новый улов тунца. Конец связи."
-    }
-]`);
   const SVEJK_LEVELS = JSON.parse(`[
     {
         "id": 1,
@@ -1036,16 +956,10 @@
     builtin: true,
     levels: SVEJK_LEVELS
   };
-  const BUILTIN_STORY = {
-    id: 'builtin_cat',
-    title: 'SOS с "Одиссея"',
-    description: 'Экипаж корабля "Одиссей" передаёт тревожные сигналы о странном коте на борту — с каждым уровнем становится всё необычнее. 30 уровней.',
-    builtin: true,
-    levels: BUILTIN_LEVELS
-  };
-  let stories = [BUILTIN_STORY, BUILTIN_STORY2];
-  let activeStoryId = BUILTIN_STORY.id;
-  let LEVELS = BUILTIN_STORY.levels;
+  let stories = [BUILTIN_STORY2];
+  // история не выбрана, пока пользователь не выберет её во вкладке «ИСТОРИИ»
+  let activeStoryId = null;
+  let LEVELS = [];
   let storiesLoaded = false;
   let storyProgressCache = {};
   const ALL_CODES = Object.assign({}, LETTERS.ru, LETTERS.en, DIGITS, PUNCT);
@@ -1103,25 +1017,133 @@
   const DOT_MAX = 220, LETTER_GAP = 900, WORD_GAP = 1900;
   let pressStart = 0, currentSeq = '', letterTimer = null, wordTimer = null;
   let letterDeadline = null, wordDeadline = null;
+  // длительность текущих окон — нужна, чтобы полоски истекали по фактическому таймауту
+  let letterSpan = LETTER_GAP, wordSpan = WORD_GAP;
   let outputText = '';
+
+  // ---------------- режим таймингов: СТАНДАРТ / АДАПТИВНЫЙ ----------------
+  // адаптивный работает по классическим пропорциям азбуки Морзе:
+  // точка = 1 единица, тире = 3, пауза внутри буквы = 1, между буквами = 3, между словами = 7.
+  // «единица» (U) не фиксирована, а подстраивается под реальную скорость игрока.
+  let timingMode = 'standard';              // 'standard' | 'adaptive'
+  const ADAPT_UNIT_DEFAULT = 180;           // стартовая длительность точки, мс
+  const ADAPT_UNIT_MAX = 450;
+  const ADAPT_WINDOW = 8;                   // по скольким последним знакам усредняем
+  const ADAPT_DOT_FACTOR = 2;               // порог точка/тире = 2 × U
+  // нижняя граница «единицы»: ниже неё темп не разгоняется, иначе играть невозможно.
+  // всё, что игрок отстучал короче, при расчёте считается равным этому значению.
+  const DOT_FLOOR_DEFAULT = 60;
+  let adaptDotFloor = DOT_FLOOR_DEFAULT;
+  let adaptSamples = [];
+  let adaptUnit = ADAPT_UNIT_DEFAULT;
+
+  function clampUnit(v){ return Math.min(ADAPT_UNIT_MAX, Math.max(adaptDotFloor, v)); }
+
+  function isAdaptive(){ return timingMode === 'adaptive'; }
+  // порог, отличающий точку от тире
+  function dotMaxMs(){ return isAdaptive() ? adaptUnit * ADAPT_DOT_FACTOR : DOT_MAX; }
+  // пауза, после которой буква фиксируется (3 единицы)
+  function letterGapMs(){ return isAdaptive() ? adaptUnit * 3 : LETTER_GAP; }
+  // полная пауза между словами от последнего отпускания ключа (7 единиц)
+  function wordGapTotalMs(){ return isAdaptive() ? adaptUnit * 7 : LETTER_GAP + WORD_GAP; }
+  // сколько ещё ждать после фиксации буквы, чтобы получился пробел (7 − 3 = 4 единицы)
+  function wordGapSpanMs(){
+    return isAdaptive() ? Math.max(80, wordGapTotalMs() - letterGapMs()) : WORD_GAP;
+  }
+
+  function resetAdaptive(){
+    adaptSamples = [];
+    adaptUnit = ADAPT_UNIT_DEFAULT;
+  }
+
+  // после каждого знака пересчитываем среднюю длительность точки игрока
+  function adaptFromPress(durMs, sym){
+    if (!isAdaptive()) return;
+    if (durMs > 3000) return;                             // явный выброс — не учитываем
+    const est = sym === '.' ? durMs : durMs / 3;          // тире — это 3 единицы
+    adaptSamples.push(clampUnit(est));                    // всё короче минимума считаем минимумом
+    if (adaptSamples.length > ADAPT_WINDOW) adaptSamples.shift();
+    const mean = adaptSamples.reduce((a, b) => a + b, 0) / adaptSamples.length;
+    adaptUnit = clampUnit(mean);
+    updateTimingInfo();
+  }
+
+  // ползунок нижней границы точки
+  function setDotFloor(ms, skipPersist){
+    adaptDotFloor = Math.min(120, Math.max(50, Math.round(ms / 10) * 10));
+    const slider = document.getElementById('dot-floor');
+    const label = document.getElementById('dot-floor-value');
+    if (slider) slider.value = String(adaptDotFloor);
+    if (label) label.textContent = adaptDotFloor + 'мс';
+    // пересчитываем уже накопленные замеры под новую границу
+    adaptSamples = adaptSamples.map(clampUnit);
+    adaptUnit = clampUnit(adaptUnit);
+    updateTimingInfo();
+    if (!skipPersist) storageSet('timing:dotfloor', String(adaptDotFloor));
+  }
+
+  function fmtSec(ms){ return (ms / 1000).toFixed(2).replace(/0$/, ''); }
+
+  function updateTimingInfo(){
+    const floorRow = document.getElementById('dot-floor-row');
+    if (floorRow) floorRow.hidden = !isAdaptive();   // в стандарте граница ни на что не влияет
+    const info = document.getElementById('timing-info');
+    if (info){
+      info.innerHTML = isAdaptive()
+        ? `единица <b>${Math.round(adaptUnit)}мс</b><br>точка &lt; ${fmtSec(dotMaxMs())}с · буква ${fmtSec(letterGapMs())}с<br>слово ${fmtSec(wordGapTotalMs())}с`
+        : `точка &lt; ${fmtSec(DOT_MAX)}с · буква ${fmtSec(LETTER_GAP)}с<br>слово +${fmtSec(WORD_GAP)}с`;
+    }
+    document.querySelectorAll('.t-dotmax').forEach(el => el.textContent = fmtSec(dotMaxMs()));
+    document.querySelectorAll('.t-letter').forEach(el => el.textContent = fmtSec(letterGapMs()));
+    document.querySelectorAll('.t-word').forEach(el => el.textContent = fmtSec(wordGapSpanMs()));
+  }
+
+  function setTimingMode(mode, skipPersist){
+    timingMode = (mode === 'adaptive') ? 'adaptive' : 'standard';
+    document.querySelectorAll('.mode-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.mode === timingMode));
+    resetAdaptive();
+    // сбрасываем незавершённый знак, чтобы старые таймауты не смешались с новыми
+    clearTimeout(letterTimer); clearTimeout(wordTimer);
+    letterDeadline = null; wordDeadline = null;
+    currentSeq = ''; updateBuffer(); clearActive();
+    updateTimingInfo();
+    if (!skipPersist) storageSet('timing:mode', timingMode);
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => setTimingMode(btn.dataset.mode));
+  });
+  document.getElementById('dot-floor').addEventListener('input', (e) => {
+    setDotFloor(Number(e.target.value));
+  });
+  storageGet('timing:dotfloor').then(v => {
+    const n = Number(v);
+    if (n) setDotFloor(n, true);
+  });
+  storageGet('timing:mode').then(v => {
+    if (v === 'adaptive' || v === 'standard') setTimingMode(v, true);
+  });
 
   const bufferLine = document.getElementById('buffer-line');
   const tape = document.getElementById('tape');
   const keyDot = document.getElementById('key-dot');
+  const tapZone = document.getElementById('tap-zone');
+  const tapZoneBuffer = document.getElementById('tap-zone-buffer');
   const letterFill = document.getElementById('letter-fill');
   const wordFill = document.getElementById('word-fill');
 
   function tickBars(){
     const now = performance.now();
     if (letterDeadline){
-      const frac = Math.max(0, Math.min(1, (letterDeadline - now) / LETTER_GAP));
+      const frac = Math.max(0, Math.min(1, (letterDeadline - now) / letterSpan));
       letterFill.style.width = (frac * 100) + '%';
       if (frac <= 0) letterDeadline = null;
     } else {
       letterFill.style.width = '0%';
     }
     if (wordDeadline){
-      const frac = Math.max(0, Math.min(1, (wordDeadline - now) / WORD_GAP));
+      const frac = Math.max(0, Math.min(1, (wordDeadline - now) / wordSpan));
       wordFill.style.width = (frac * 100) + '%';
       if (frac <= 0) wordDeadline = null;
     } else {
@@ -1146,6 +1168,7 @@
       s === '.' ? '<span class="dot-sym">•</span>' : '<span class="dash-sym">—</span>'
     ).join(' ');
     bufferLine.innerHTML = html;
+    if (tapZoneBuffer) tapZoneBuffer.innerHTML = html;
   }
   function updateTape(){
     tape.innerHTML = escapeHtml(outputText) + '<span class="cursor">&nbsp;</span>';
@@ -1174,7 +1197,8 @@
     }
     clearActive();
     clearTimeout(wordTimer);
-    wordDeadline = performance.now() + WORD_GAP;
+    wordSpan = wordGapSpanMs();
+    wordDeadline = performance.now() + wordSpan;
     wordTimer = setTimeout(() => {
       flashBar(wordFill);
       wordDeadline = null;
@@ -1183,7 +1207,7 @@
       } else if (outputText.length && !outputText.endsWith(' ')) {
         appendOutput(' ');
       }
-    }, WORD_GAP);
+    }, wordSpan);
   }
 
   window.addEventListener('keydown', (e) => {
@@ -1193,35 +1217,75 @@
     if (levelPlaying) abortAnswerPlayback();
   }, true);
 
-  window.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space') return;
-    e.preventDefault();
-    if (e.repeat) return;
+  // единая логика ключа: ПРОБЕЛ, кружок #key-dot и нижняя зона тапа
+  let keyHeld = false;
+
+  function keyPressDown(){
+    if (keyHeld) return;
     if (activeTab === 'levels' && (levelFinished || levelPlaying)) return;
+    keyHeld = true;
     pressStart = performance.now();
     clearTimeout(letterTimer);
     clearTimeout(wordTimer);
     letterDeadline = null;
     wordDeadline = null;
     keyDot.classList.add('pressed');
+    if (tapZone) tapZone.classList.add('pressed');
     beepStart();
+  }
+
+  function keyPressUp(){
+    if (!keyHeld) return;
+    keyHeld = false;
+    keyDot.classList.remove('pressed');
+    if (tapZone) tapZone.classList.remove('pressed');
+    beepStop();
+    const dur = performance.now() - pressStart;
+    const sym = dur < dotMaxMs() ? '.' : '-';
+    adaptFromPress(dur, sym);            // подстраиваем «единицу» под скорость игрока
+    currentSeq += sym;
+    updateBuffer();
+    highlightPath(currentSeq);
+    clearTimeout(letterTimer);
+    letterSpan = letterGapMs();
+    letterDeadline = performance.now() + letterSpan;
+    letterTimer = setTimeout(commitLetter, letterSpan);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    keyPressDown();
   });
 
   window.addEventListener('keyup', (e) => {
     if (e.code !== 'Space') return;
     e.preventDefault();
-    if (activeTab === 'levels' && (levelFinished || levelPlaying)) return;
-    keyDot.classList.remove('pressed');
-    beepStop();
-    const dur = performance.now() - pressStart;
-    const sym = dur < DOT_MAX ? '.' : '-';
-    currentSeq += sym;
-    updateBuffer();
-    highlightPath(currentSeq);
-    clearTimeout(letterTimer);
-    letterDeadline = performance.now() + LETTER_GAP;
-    letterTimer = setTimeout(commitLetter, LETTER_GAP);
+    keyPressUp();
   });
+
+  // отпустили за пределами окна / потеряли фокус — не залипаем
+  window.addEventListener('blur', keyPressUp);
+
+  function bindPointerKey(el){
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      try { el.setPointerCapture(e.pointerId); } catch(err){}
+      keyPressDown();
+    });
+    const up = (e) => {
+      e.preventDefault();
+      try { el.releasePointerCapture(e.pointerId); } catch(err){}
+      keyPressUp();
+    };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+  bindPointerKey(keyDot);
+  bindPointerKey(tapZone);
 
   document.getElementById('btn-clear').addEventListener('click', () => {
     outputText = ''; currentSeq = '';
@@ -1241,6 +1305,13 @@
     document.getElementById('btn-en').classList.toggle('active', l==='en');
     currentSeq = ''; updateBuffer(); clearActive();
     rebuild();
+  }
+  // язык уровня определяется его текстом — переключаем автоматически
+  function syncLangToLevel(){
+    const level = LEVELS[currentLevelIdx];
+    if (!level) return;
+    const needed = detectLang(level.input);
+    if (lang !== needed) setLang(needed);
   }
 
   // ---------------- levels: rendering ----------------
@@ -1298,8 +1369,7 @@
     renderTargetDisplay();
     updateLevelNavLabel();
     updateLevelNavButtons();
-    const needed = detectLang(level.input);
-    if (lang !== needed) setLang(needed);
+    syncLangToLevel();
     currentSeq = ''; updateBuffer(); clearActive();
     showTargetHint();
   }
@@ -1329,8 +1399,7 @@
     document.getElementById('level-complete-row').hidden = false;
     updateLevelNavLabel();
     updateLevelNavButtons();
-    const needed = detectLang(level.input);
-    if (lang !== needed) setLang(needed);
+    syncLangToLevel();
     currentSeq = ''; updateBuffer(); clearActive(); clearTargetHint();
   }
 
@@ -1344,6 +1413,7 @@
 
   function startLevel(){
     const level = LEVELS[currentLevelIdx];
+    if (!level) return;
     updateActiveStoryLabel();
     const hist = statsCache[level.id] || [];
     if (hist.length > 0){
@@ -1538,16 +1608,24 @@
     return { id, title: obj.title, description: obj.description || '', builtin: true, external: true, levels };
   }
 
+  // запасной список файлов, если stories/index.json не отдался
+  const STORY_FILES_FALLBACK = ['mayak.json', 'ice.json', 'cave.json', 'signal_from_space.json'];
+
   async function loadFolderStories(){
     const loaded = [];
-    let indexList;
+    let indexList = null;
     try {
       const res = await fetch('stories/index.json', { cache: 'no-store' });
-      if (!res.ok) return loaded;
-      indexList = await res.json();
-      if (!Array.isArray(indexList)) return loaded;
+      if (res.ok){
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) indexList = parsed;
+      }
     } catch(e){
-      return loaded; // no stories/ folder, or not served over http(s) — silently skip
+      // папки stories/ нет, или страница открыта не по http(s) — пробуем запасной список
+    }
+    if (!indexList){
+      console.warn('stories/index.json недоступен — читаю истории по запасному списку файлов.');
+      indexList = STORY_FILES_FALLBACK;
     }
     for (const fname of indexList){
       if (typeof fname !== 'string') continue;
@@ -1569,31 +1647,45 @@
   async function ensureStoriesLoaded(){
     if (storiesLoaded) return;
     const folderStories = await loadFolderStories();
-    const folderIds = new Set(folderStories.map(s => s.id));
-    try {
-      const raw = await storageGet('stories:imported');
-      const imported = (raw ? JSON.parse(raw) : []).filter(s => !folderIds.has(s.id));
-      stories = [BUILTIN_STORY, BUILTIN_STORY2, ...folderStories, ...imported];
-    } catch(e){
-      stories = [BUILTIN_STORY, BUILTIN_STORY2, ...folderStories];
-    }
+    stories = [BUILTIN_STORY2, ...folderStories];
     try {
       const raw = await storageGet('stories:active');
       const savedId = raw ? JSON.parse(raw) : null;
       if (savedId && stories.some(s => s.id === savedId)) activeStoryId = savedId;
     } catch(e){ /* keep default */ }
-    LEVELS = stories.find(s => s.id === activeStoryId).levels;
+    const active = stories.find(s => s.id === activeStoryId);
+    LEVELS = active ? active.levels : [];
     storiesLoaded = true;
+    updateLevelsTabVisibility();
   }
 
-
-  async function persistImportedStories(){
-    const imported = stories.filter(s => !s.builtin);
-    try { await storageSet('stories:imported', JSON.stringify(imported)); } catch(e){}
-  }
 
   async function persistActiveStory(){
     try { await storageSet('stories:active', JSON.stringify(activeStoryId)); } catch(e){}
+  }
+
+  // ---- выбор истории / старт прохождения ----
+  function updateLevelsTabVisibility(){
+    const tabBtn = document.querySelector('.tab-btn[data-tab="levels"]');
+    if (tabBtn) tabBtn.hidden = !activeStoryId;
+  }
+
+  // индекс первого непройденного уровня (если пройдены все — последний)
+  function firstUnfinishedIndex(){
+    for (let i = 0; i < LEVELS.length; i++){
+      const hist = statsCache[LEVELS[i].id];
+      if (!hist || hist.length === 0) return i;
+    }
+    return Math.max(0, LEVELS.length - 1);
+  }
+
+  // «НАЧАТЬ ПРОХОЖДЕНИЕ»: открыть вкладку «УРОВНИ» на последнем непройденном уровне
+  async function startPlaythrough(id){
+    if (activeStoryId !== id) setActiveStory(id);
+    await ensureStatsLoaded();
+    currentLevelIdx = firstUnfinishedIndex();
+    levelsInitialized = false;
+    setTab('levels');
   }
 
   function setActiveStory(id){
@@ -1607,6 +1699,7 @@
     statsLoaded = false;
     persistActiveStory();
     updateActiveStoryLabel();
+    updateLevelsTabVisibility();
     if (activeTab === 'levels'){
       ensureStatsLoaded().then(() => { levelsInitialized = true; startLevel(); });
     }
@@ -1632,56 +1725,6 @@
       }
     }
     return null;
-  }
-
-  function importStoryFromJson(text){
-    const statusEl = document.getElementById('story-import-status');
-    statusEl.classList.remove('ok','err');
-    let obj;
-    try {
-      obj = JSON.parse(text);
-    } catch(e){
-      statusEl.textContent = 'Ошибка: невалидный JSON — ' + e.message;
-      statusEl.classList.add('err');
-      return;
-    }
-    const err = validateStoryJson(obj);
-    if (err){
-      statusEl.textContent = 'Ошибка: ' + err;
-      statusEl.classList.add('err');
-      return;
-    }
-    let id = obj.id && typeof obj.id === 'string' ? obj.id : slugify(obj.title) + '-' + Date.now().toString(36);
-    if (stories.some(s => s.id === id && (s.builtin))){
-      id = id + '-import-' + Date.now().toString(36);
-    }
-    const levels = obj.levels.map((lv, i) => ({
-      id: (typeof lv.id === 'number') ? lv.id : i + 1,
-      input: lv.input,
-      answer: lv.answer
-    }));
-    const newStory = {
-      id, title: obj.title, description: obj.description || '', builtin: false, levels
-    };
-    const existingIdx = stories.findIndex(s => s.id === id);
-    if (existingIdx >= 0) stories[existingIdx] = newStory;
-    else stories.push(newStory);
-    delete storyProgressCache[id];
-    persistImportedStories();
-    statusEl.textContent = `Готово: «${newStory.title}» (${levels.length} уровней) ${existingIdx >= 0 ? 'обновлена' : 'добавлена'}.`;
-    statusEl.classList.add('ok');
-    document.getElementById('story-import-textarea').value = '';
-    renderStoriesList();
-  }
-
-  function deleteStory(id){
-    const idx = stories.findIndex(s => s.id === id && !s.builtin);
-    if (idx < 0) return;
-    stories.splice(idx, 1);
-    delete storyProgressCache[id];
-    persistImportedStories();
-    if (activeStoryId === id) setActiveStory(BUILTIN_STORY.id);
-    renderStoriesList();
   }
 
   async function renderStoriesList(){
@@ -1712,8 +1755,9 @@
           <span style="color:var(--cream)">${progress.starsEarned}/${progress.starsMax}</span>
         </div>
         <div class="story-item-actions">
-          ${isActive ? '' : `<button class="ctrl" data-select-story="${story.id}">ВЫБРАТЬ</button>`}
-          ${story.builtin ? '' : `<button class="ctrl" data-delete-story="${story.id}">УДАЛИТЬ</button>`}
+          ${isActive
+            ? `<button class="ctrl ctrl-primary" data-start-story="${story.id}">НАЧАТЬ ПРОХОЖДЕНИЕ ▶</button>`
+            : `<button class="ctrl" data-select-story="${story.id}">ВЫБРАТЬ</button>`}
         </div>
       `;
       container.appendChild(div);
@@ -1721,10 +1765,8 @@
     container.querySelectorAll('[data-select-story]').forEach(btn => {
       btn.addEventListener('click', () => setActiveStory(btn.dataset.selectStory));
     });
-    container.querySelectorAll('[data-delete-story]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (confirm('Удалить эту историю вместе с её локальной статистикой из списка?')) deleteStory(btn.dataset.deleteStory);
-      });
+    container.querySelectorAll('[data-start-story]').forEach(btn => {
+      btn.addEventListener('click', () => startPlaythrough(btn.dataset.startStory));
     });
   }
 
@@ -1739,6 +1781,12 @@
   function renderStats(){
     const body = document.getElementById('stats-body');
     body.innerHTML = '';
+    if (!activeStoryId || !LEVELS.length){
+      body.innerHTML = '<div class="stat-empty">История не выбрана. Открой вкладку «ИСТОРИИ» и выбери историю.</div>';
+      const statsLabel = document.getElementById('stats-story-label');
+      if (statsLabel) statsLabel.textContent = 'СТАТИСТИКА';
+      return;
+    }
     LEVELS.forEach((level, idx) => {
       const hist = statsCache[level.id] || [];
       const div = document.createElement('div');
@@ -1775,6 +1823,7 @@
 
   // ---------------- tabs ----------------
   function setTab(name){
+    if (name === 'levels' && !activeStoryId) name = 'stories';
     activeTab = name;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     document.getElementById('tape-card').hidden = name !== 'tape';
@@ -1782,16 +1831,16 @@
     document.getElementById('stories-card').hidden = name !== 'stories';
     document.getElementById('stats-card').hidden = name !== 'stats';
     document.getElementById('deck').style.display = (name === 'stats' || name === 'stories') ? 'none' : 'flex';
+    // на уровнях язык задаётся текстом задания — выбор языка прячем
     const ruBtn = document.getElementById('btn-ru'), enBtn = document.getElementById('btn-en');
-    ruBtn.disabled = enBtn.disabled = (name === 'levels');
-    ruBtn.style.opacity = enBtn.style.opacity = (name === 'levels') ? .4 : 1;
+    ruBtn.hidden = enBtn.hidden = (name === 'levels');
     currentSeq = ''; updateBuffer(); clearActive(); clearTargetHint();
     updateGraphVisibility();
     ensureStoriesLoaded().then(() => {
       if (name === 'levels'){
         ensureStatsLoaded().then(() => {
           if (!levelsInitialized){ levelsInitialized = true; startLevel(); }
-          else { updateActiveStoryLabel(); updateLevelNavButtons(); showTargetHint(); }
+          else { updateActiveStoryLabel(); updateLevelNavButtons(); syncLangToLevel(); showTargetHint(); }
         });
       }
       if (name === 'stats'){
@@ -1817,28 +1866,9 @@
     showTargetHint();
   });
 
-  document.getElementById('btn-import-story').addEventListener('click', () => {
-    const text = document.getElementById('story-import-textarea').value.trim();
-    if (!text){
-      const statusEl = document.getElementById('story-import-status');
-      statusEl.textContent = 'Вставь JSON истории в поле выше.';
-      statusEl.classList.remove('ok'); statusEl.classList.add('err');
-      return;
-    }
-    importStoryFromJson(text);
-  });
-
-  document.getElementById('story-import-file').addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => importStoryFromJson(String(reader.result));
-    reader.readAsText(file);
-    e.target.value = '';
-  });
-
   ensureStoriesLoaded();
 
+  updateTimingInfo();
   rebuild();
   updateTape();
 })();
